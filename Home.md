@@ -1,3 +1,12 @@
+# Proyecto final 1
+
+## Grupo 17
+|Nombre                  |Correo                      |
+|------------------------|----------------------------|
+|Santigo Sierra|s.sierrar2@uniandes.edu.co    |
+|Andrés Lombo| a.lombo@uniandes.edu.co |
+|Daniel Erazo|j.erao@uniandes.edu.co |
+
 # Reglas del Juego del Proyecto
 
 Bienvenido al proyecto. A continuación se detallan las reglas básicas que todos los miembros del equipo deben seguir para asegurar un flujo de trabajo efectivo y colaborativo.
