@@ -1,5 +1,5 @@
 # Proyecto final 1
-## Integrantes
+## Grupo 17
 |Nombre                  |Correo                      |
 |------------------------|----------------------------|
 |Santigo Sierra|s.sierrar2@uniandes.edu.co    |
