@@ -5,3 +5,5 @@
 
 # Estrategia de pruebas
 [Estrategia_pruebas_g17_abcall.pdf](https://github.com/user-attachments/files/16654483/Estrategia_pruebas_g17_abcall.pdf)
+
+# Video
