@@ -11,3 +11,4 @@
 
 
 # Modelo de despliegue
+!proyecto_1-DEPLOYMENT-MODEL](https://github.com/user-attachments/assets/36c2181d-83b0-4f40-91a9-56bee6b2aebc)
