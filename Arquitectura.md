@@ -9,4 +9,5 @@
 ![proyecto_1-COMPON-MODEL](https://github.com/user-attachments/assets/19e999c6-4ad6-497d-82fc-71b4b5b2f5e0)
 
 # Modelo de despliegue
-![proyecto_1-DEPLOYMENT-MODEL](https://github.com/user-attachments/assets/36c2181d-83b0-4f40-91a9-56bee6b2aebc)
+![proyecto_1-DEPLOYMENT-MODEL](https://github.com/user-attachments/assets/948d2b99-63a2-4886-bbe4-7690915a8072)
+
