@@ -4,3 +4,6 @@
 # Estrategia de pruebas V.2.0
 
 # Frameworks y tecnologías
+
+
+# Video
