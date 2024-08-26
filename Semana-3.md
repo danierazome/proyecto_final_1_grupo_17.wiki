@@ -10,3 +10,4 @@ El Documento de las tecnologías y fameworks está disponible para su descarga e
 [Frameworks_Tecnologías_g17.pdf](https://github.com/user-attachments/files/16742228/Frameworks_Tecnologias_g17.pdf)
 
 # Video
+[Video_semana_03](https://drive.google.com/file/d/1zH_p6v4N-Prdoam4EvO1g-Pm5YmspLfn/view?usp=sharing)
