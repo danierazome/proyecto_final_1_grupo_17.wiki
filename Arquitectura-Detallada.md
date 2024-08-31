@@ -170,7 +170,7 @@
 
 | Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo |
 | ---                                                                                  |
-| Cada instancia de una aplicación será ejecutada como un proceso en el sistema de operativo el cual tendrá disponible un Core para realizar procesamientos. Con el fin de aumentar la cantidad de peticiones que una instancia de una aplicación puede atender en paralelo se crean dos Threads por Core dando la posibilidad de ejecutar más tareas de forma simultánea sacando provecho de toda la unidad de procesamiento asignada. |
+| El escalado horizontal implica añadir más instancias de servidores o nodos para distribuir la carga del sistema, en lugar de aumentar los recursos de una sola máquina (escalado vertical). Esta técnica es fundamental para manejar un mayor número de usuarios sin sacrificar el rendimiento, ya que el tráfico y las solicitudes se reparten entre múltiples servidores. Esta estrategia es esencial en ABCall, dado que se espera un crecimiento continuo de usuarios y la necesidad de mantener el servicio disponible sin degradación del rendimiento.|
 
 -----
 
@@ -199,7 +199,7 @@
 
 | Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo |
 | ---                                                                                  |
-| Cada instancia de una aplicación será ejecutada como un proceso en el sistema de operativo el cual tendrá disponible un Core para realizar procesamientos. Con el fin de aumentar la cantidad de peticiones que una instancia de una aplicación puede atender en paralelo se crean dos Threads por Core dando la posibilidad de ejecutar más tareas de forma simultánea sacando provecho de toda la unidad de procesamiento asignada. |
+|La mensajería asíncrona, mediante colas o brokers de mensajes, desacopla los servicios y permite que se comuniquen de manera eficiente sin necesidad de que todas las partes del sistema estén activas o disponibles en tiempo real.<br> * Desacoplamiento y Escalabilidad: Permite que los microservicios envíen y reciban mensajes sin bloquearse entre sí. Esto es ideal para operaciones como el manejo de notificaciones o eventos, que pueden procesarse en segundo plano sin impactar la experiencia del usuario.<br> * Mejor Manejo de Picos de Carga: Al utilizar un sistema de mensajería como Apache Kafka o RabbitMQ, el sistema puede manejar picos de tráfico distribuyendo las tareas a través del tiempo, sin necesidad de sobrecargar el procesamiento en tiempo real.<br>En ABCall, la mensajería asíncrona es fundamental para manejar eventos en tiempo real, como el procesamiento de llamadas o la entrega de notificaciones, sin comprometer el rendimiento de otras funcionalidades.|
 
 -----
 
@@ -226,7 +226,8 @@
 
 | Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo |
 | ---                                                                                  |
-| Cada instancia de una aplicación será ejecutada como un proceso en el sistema de operativo el cual tendrá disponible un Core para realizar procesamientos. Con el fin de aumentar la cantidad de peticiones que una instancia de una aplicación puede atender en paralelo se crean dos Threads por Core dando la posibilidad de ejecutar más tareas de forma simultánea sacando provecho de toda la unidad de procesamiento asignada. |
+| En lugar de centralizar todos los datos en una única base de datos, cada microservicio tendrá su propia base de datos. Esto permite una mayor independencia entre servicios, facilitando el escalado y mejorando el rendimiento del sistema. <br>* Independencia de Escalado: Cada microservicio puede escalar de manera independiente según su carga de trabajo y sus necesidades de almacenamiento, evitando cuellos de botella en una base de datos monolítica. <br>* Aislamiento de Fallos: Si una base de datos falla o se sobrecarga, solo afectará al microservicio asociado, minimizando el impacto en el sistema global.<br>Este enfoque es crucial en ABCall, ya que diferentes servicios, como autenticación, manejo de llamadas o notificaciones, pueden tener diferentes demandas de almacenamiento y rendimiento. |
+
 
 -----
 ## Patrones de Diseño
