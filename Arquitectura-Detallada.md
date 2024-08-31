@@ -285,8 +285,8 @@
 | Id            | G17-D1                                |
 | Proyecto      | ABCall                                |
 | Elaboración   | Santiago Sierra                       |
-| Vista         | Despliegue                            |
-| Modelo        | Despliegue                            |
+| Vista         | Funcional                            |
+| Modelo        | Componentes                            |
  
 ![proyecto_1-G17-D1](https://github.com/user-attachments/assets/aa79fe7b-ccab-4d2e-ad82-270ad33eccc6)
 
@@ -305,4 +305,52 @@
 
 -----
 
+### Despliegues Azules-Verdes 
+
+| Version       | 1.0.0                                 |
+| ---           | ---                                   |
+| Id            | G17-D2                                |
+| Proyecto      | ABCall                                |
+| Elaboración   | Santiago Sierra                       |
+| Vista         | Informacion                            |
+| Modelo        | Informacion                            |
+ 
+![proyecto_1-G17-D2](https://github.com/user-attachments/assets/8d9ebb79-86ec-4527-bd03-e23afeb15a23)
+
+<br>
+
+| Tácticas de arquitectura utilizadas para favorecer la Escalabilidad|
+| ---                                                            |
+| Despliegues Azules-Verdes                            | 
+
+
+<br>
+
+| Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo |
+| ---                                                                                  |
+| El despliegue azul-verde implica tener dos entornos de producción. Uno es el que está activo (azul), mientras que el otro (verde) permanece como respaldo. Cuando se realiza una actualización del sistema, se despliega en el entorno inactivo. Si todo funciona correctamente, el tráfico se redirige al entorno verde sin interrumpir el servicio.<br>En ABCall, los despliegues azules-verdes permitirán realizar actualizaciones de software sin tiempo de inactividad. Se puede actualizar el sistema en el entorno verde mientras el azul sigue funcionando. Una vez validado el nuevo entorno, todo el tráfico de los usuarios se dirige al entorno actualizado, asegurando una transición sin interrupciones.<br>Esta técnica elimina las interrupciones durante las actualizaciones, lo que garantiza la disponibilidad continua del sistema. En caso de problemas con la actualización, el tráfico se puede redirigir de vuelta al entorno anterior de manera rápida.|
+
+-----
+
 ## Patrones de Diseño
+### Arquitectura orientada a eventos
+
+| Version       | 1.0.0                                 |
+| ---           | ---                                   |
+| Id            | G17-PD1                               |
+| Proyecto      | ABCall                                |
+| Elaboración   | Santiago Sierra                       |
+| Vista         | Funcional|
+| Modelo        | Componentes|
+ 
+![proyecto_1-G17-PD1](https://github.com/user-attachments/assets/a15a5f8e-6718-4823-9275-d24f350dd8f5)
+
+
+<br>
+
+| Razonamiento sobre las principales decisiones de arquitectura tomadas en este patrón |
+| ---                                                                                  |
+| El patrón de Health Check implica realizar verificaciones periódicas del estado de los servicios y componentes críticos del sistema. Estas verificaciones de salud son vitales para detectar problemas antes de que afecten a los usuarios finales.<br>Se implementarán health checks para todos los microservicios y las bases de datos. Estos checks monitorearán la disponibilidad, latencia, y uso de recursos de cada componente. Si se detecta algún problema, el sistema puede tomar medidas proactivas, como reiniciar servicios o redirigir el tráfico a instancias saludables.<br>Los health checks garantizan que los problemas de disponibilidad se detecten y resuelvan rápidamente. Al monitorear continuamente el estado de los componentes, se pueden evitar fallos críticos que afecten la experiencia del usuario. Además, esta verificación continua facilita la integración con otros mecanismos de recuperación automática, como el balanceo de carga o los failovers automáticos.|
+
+
+------------------ 
