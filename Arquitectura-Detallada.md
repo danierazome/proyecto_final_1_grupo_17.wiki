@@ -340,8 +340,8 @@
 | Id            | G17-PD1                               |
 | Proyecto      | ABCall                                |
 | Elaboración   | Santiago Sierra                       |
-| Vista         | Funcional|
-| Modelo        | Componentes|
+| Vista         | Despliegue|
+| Modelo        | Despliegue|
  
 ![proyecto_1-G17-PD1](https://github.com/user-attachments/assets/a15a5f8e-6718-4823-9275-d24f350dd8f5)
 
