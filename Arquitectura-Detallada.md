@@ -151,7 +151,7 @@
 
 | Version       | 1.0.0                                 |
 | ---           | ---                                   |
-| Id            | G17-D1                                |
+| Id            | G17-E1                                |
 | Proyecto      | ABCall                                |
 | Elaboración   | Santiago Sierra                       |
 | Vista         | Despliegue                            |
@@ -178,7 +178,7 @@
 
 | Version       | 1.0.0                                 |
 | ---           | ---                                   |
-| Id            | G17-D2                                |
+| Id            | G17-E2                                |
 | Proyecto      | ABCall                                |
 | Elaboración   | Santiago Sierra                       |
 | Vista         | Funcional                             |
@@ -207,7 +207,7 @@
 
 | Version       | 1.0.0                                 |
 | ---           | ---                                   |
-| Id            | G17-D3                                |
+| Id            | G17-E3                                |
 | Proyecto      | ABCall                                |
 | Elaboración   | Santiago Sierra                       |
 | Vista         | Informacion                             |
@@ -232,7 +232,48 @@
 -----
 ## Patrones de Diseño
 
+### Arquitectura orientada a eventos
 
+| Version       | 1.0.0                                 |
+| ---           | ---                                   |
+| Id            | G17-PE1                               |
+| Proyecto      | ABCall                                |
+| Elaboración   | Santiago Sierra                       |
+| Vista         | Funcional|
+| Modelo        | Componentes|
+ 
+![proyecto_1-G17-PD1](https://github.com/user-attachments/assets/e8ddc890-afbe-4c08-a409-e2ef4f68bbda)
+
+
+<br>
+
+| Razonamiento sobre las principales decisiones de arquitectura tomadas en este patrón |
+| ---                                                                                  |
+|La arquitectura orientada a eventos se basa en el principio de que las diferentes partes del sistema se comunican a través de eventos. Cuando ocurre un evento, este se publica en un sistema de mensajería, y los servicios interesados en ese evento pueden reaccionar en consecuencia.<br>*Desacoplamiento: Los componentes no están directamente conectados entre sí, sino que se comunican mediante eventos. Esto permite que los servicios evolucionen independientemente sin generar dependencias rígidas.<br>*Escalabilidad: El procesamiento de eventos se puede distribuir entre varios servicios, lo que permite manejar grandes volúmenes de eventos en paralelo.<br>*Resiliencia y Flexibilidad: Los servicios pueden responder a eventos de forma asíncrona, lo que mejora la tolerancia a fallos. Si un servicio está temporalmente inactivo, los eventos pueden almacenarse en una cola y ser procesados una vez que el servicio esté disponible.<br>Para ABCall, una arquitectura orientada a eventos es esencial para el manejo eficiente de operaciones en tiempo real, como el procesamiento de llamadas o notificaciones, sin afectar otras funcionalidades del sistema. Al usar un broker de mensajes como Kafka o RabbitMQ, ABCall podrá procesar grandes volúmenes de eventos y garantizar que las transacciones sean consistentes y resilientes.|
+
+
+------------------ 
+
+### Diseño por Microservicios
+
+| Version       | 1.0.0                                 |
+| ---           | ---                                   |
+| Id            | G17-PE2                               |
+| Proyecto      | ABCall                                |
+| Elaboración   | Santiago Sierra                       |
+| Vista         | Información|
+| Modelo        | Información|
+ 
+![proyecto_1-G17-PD1](https://github.com/user-attachments/assets/00ad8df8-9f2a-4015-868d-abb7601a6c6d)
+
+<br>
+
+| Razonamiento sobre las principales decisiones de arquitectura tomadas en este patrón |
+| ---                                                                                  |
+|El patrón de microservicios es una arquitectura en la que el sistema se divide en servicios pequeños y autónomos, cada uno responsable de una funcionalidad específica. Estos servicios se comunican entre sí mediante APIs y son independientes en cuanto a su desarrollo, despliegue y escalado.<br>*Escalabilidad Independiente: Cada microservicio puede escalar individualmente según las necesidades específicas de la funcionalidad que ofrece. Por ejemplo, el servicio de autenticación puede escalar de forma diferente al servicio de pqr's.<br>*Despliegue Independiente: Los microservicios se pueden desarrollar, probar y desplegar de manera independiente. Esto reduce el riesgo de afectar otros servicios al hacer cambios o actualizaciones.<br>*Resiliencia y Tolerancia a Fallos: Si un microservicio falla, los otros servicios pueden continuar operando, mejorando la disponibilidad del sistema en su conjunto.<br>En el caso de ABCall, los microservicios permiten modularizar funcionalidades críticas como la gestión de PQRs, la integración con sistemas de pago y el manejo de llamadas. Esto facilita el crecimiento del sistema sin comprometer su rendimiento ni disponibilidad.|
+
+
+------------------ 
 # Disponibilidad
 ## Tacticas
 ## Patrones de Diseño
