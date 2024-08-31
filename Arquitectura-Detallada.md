@@ -147,7 +147,7 @@
 # Escalabilidad
 
 ## Tacticas
-### Multiples instancias de computación  
+### Escalado Horizontal  
 
 | Version       | 1.0.0                                 |
 | ---           | ---                                   |
@@ -164,6 +164,33 @@
 | Tácticas de arquitectura utilizadas para favorecer la Escalabilidad|
 | ---                                                            |
 | Escalado Horizontal                            | 
+
+
+<br>
+
+| Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo |
+| ---                                                                                  |
+| Cada instancia de una aplicación será ejecutada como un proceso en el sistema de operativo el cual tendrá disponible un Core para realizar procesamientos. Con el fin de aumentar la cantidad de peticiones que una instancia de una aplicación puede atender en paralelo se crean dos Threads por Core dando la posibilidad de ejecutar más tareas de forma simultánea sacando provecho de toda la unidad de procesamiento asignada. |
+
+-----
+
+### Mensajería Asíncrona  
+
+| Version       | 1.0.0                                 |
+| ---           | ---                                   |
+| Id            | G17-D2                                |
+| Proyecto      | ABCall                                |
+| Elaboración   | Santiago Sierra                       |
+| Vista         | Funcional                             |
+| Modelo        | Componentes                           |
+ 
+![proyecto_1-G17-D2](https://github.com/user-attachments/assets/844427e8-1d9b-47a3-9813-10bc816e2bab)
+
+<br>
+
+| Tácticas de arquitectura utilizadas para favorecer la Escalabilidad|
+| ---                                                            |
+| Mensajería Asíncrona                            | 
 
 
 <br>
