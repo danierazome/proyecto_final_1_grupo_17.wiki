@@ -184,13 +184,42 @@
 | Vista         | Funcional                             |
 | Modelo        | Componentes                           |
  
-![proyecto_1-G17-D2](https://github.com/user-attachments/assets/844427e8-1d9b-47a3-9813-10bc816e2bab)
+![
+![proyecto_1-G17-D2](https://github.com/user-attachments/assets/55214a47-e0a9-4af6-bd1f-f5253b2da8c4)
+
 
 <br>
 
 | Tácticas de arquitectura utilizadas para favorecer la Escalabilidad|
 | ---                                                            |
 | Mensajería Asíncrona                            | 
+
+
+<br>
+
+| Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo |
+| ---                                                                                  |
+| Cada instancia de una aplicación será ejecutada como un proceso en el sistema de operativo el cual tendrá disponible un Core para realizar procesamientos. Con el fin de aumentar la cantidad de peticiones que una instancia de una aplicación puede atender en paralelo se crean dos Threads por Core dando la posibilidad de ejecutar más tareas de forma simultánea sacando provecho de toda la unidad de procesamiento asignada. |
+
+-----
+
+### Base de Datos por Microservicio  
+
+| Version       | 1.0.0                                 |
+| ---           | ---                                   |
+| Id            | G17-D3                                |
+| Proyecto      | ABCall                                |
+| Elaboración   | Santiago Sierra                       |
+| Vista         | Informacion                             |
+| Modelo        | Entidad - Relacion                           |
+ 
+![proyecto_1-G17-D3](https://github.com/user-attachments/assets/efe342ce-e7fb-403b-9ed5-ccaab29baaf9)
+
+<br>
+
+| Tácticas de arquitectura utilizadas para favorecer la Escalabilidad|
+| ---                                                            |
+| Base de Datos por Microservicio                             | 
 
 
 <br>
