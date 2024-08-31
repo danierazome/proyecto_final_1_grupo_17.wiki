@@ -157,7 +157,7 @@
 | Vista         | Despliegue                            |
 | Modelo        | Despliegue                            |
  
-![proyecto_1-G17-D1](https://github.com/user-attachments/assets/9d41cbee-e1db-40be-959d-064956943050)
+![proyecto_1-G17-E1](https://github.com/user-attachments/assets/9d41cbee-e1db-40be-959d-064956943050)
 
 <br>
 
@@ -185,7 +185,7 @@
 | Modelo        | Componentes                           |
  
 ![
-![proyecto_1-G17-D2](https://github.com/user-attachments/assets/55214a47-e0a9-4af6-bd1f-f5253b2da8c4)
+![proyecto_1-G17-E2](https://github.com/user-attachments/assets/55214a47-e0a9-4af6-bd1f-f5253b2da8c4)
 
 
 <br>
@@ -213,7 +213,7 @@
 | Vista         | Informacion                             |
 | Modelo        | Entidad - Relacion                           |
  
-![proyecto_1-G17-D3](https://github.com/user-attachments/assets/efe342ce-e7fb-403b-9ed5-ccaab29baaf9)
+![proyecto_1-G17-E3](https://github.com/user-attachments/assets/efe342ce-e7fb-403b-9ed5-ccaab29baaf9)
 
 <br>
 
@@ -274,6 +274,35 @@
 
 
 ------------------ 
+
+
 # Disponibilidad
 ## Tacticas
+### Balanceo de Carga 
+
+| Version       | 1.0.0                                 |
+| ---           | ---                                   |
+| Id            | G17-D1                                |
+| Proyecto      | ABCall                                |
+| Elaboración   | Santiago Sierra                       |
+| Vista         | Despliegue                            |
+| Modelo        | Despliegue                            |
+ 
+![proyecto_1-G17-D1](https://github.com/user-attachments/assets/aa79fe7b-ccab-4d2e-ad82-270ad33eccc6)
+
+<br>
+
+| Tácticas de arquitectura utilizadas para favorecer la Escalabilidad|
+| ---                                                            |
+| Balanceo de Carga                            | 
+
+
+<br>
+
+| Razonamiento sobre las principales decisiones de arquitectura tomadas en este modelo |
+| ---                                                                                  |
+| El balanceo de carga es una técnica que distribuye el tráfico entrante entre múltiples instancias de servidores o microservicios. Esto asegura que ninguna instancia se vea sobrecargada y que, en caso de que una instancia falle, las solicitudes puedan ser redirigidas a otras que estén en funcionamiento.<br>mplementar un balanceador de carga en Azure para gestionar el tráfico que se dirige a los microservicios de ABCall. Al distribuir las solicitudes entre varias instancias, se previene la saturación de cualquier componente individual y se garantiza que el sistema continúe funcionando si una instancia falla.<br>Esta técnica aumenta la disponibilidad al eliminar puntos únicos de fallo, dado que el balanceador puede desviar el tráfico a instancias saludables. También mejora el rendimiento al distribuir de manera uniforme la carga de trabajo, asegurando que todas las instancias funcionen de manera eficiente.|
+
+-----
+
 ## Patrones de Diseño
