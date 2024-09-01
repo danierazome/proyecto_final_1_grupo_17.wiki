@@ -81,8 +81,7 @@
 | **Hipótesis de diseño**     | **Disponibilidad en microservicios**                                                                 |
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Punto de sensibilidad**   | Componente de autenticación que utiliza Redis antes de consultar los incidentes. El tiempo de respuesta de Redis es crítico para cumplir con el objetivo. |
-| **Historia de arquitectura asociada​**        |Como usuario
-Cuando seleccione la opción de consultar incidente desde la plataforma web y móvil Dado que el sistema opera normalmente Quiero visualizar todos los incidentes que tengo registrados Para consultar su estado y características Esto debe suceder en menos de 3 segundos |
+| **Historia de arquitectura asociada​**        |Como usuario Cuando seleccione la opción de consultar incidente desde la plataforma web y móvil Dado que el sistema opera normalmente Quiero visualizar todos los incidentes que tengo registrados Para consultar su estado y características Esto debe suceder en menos de 3 segundos |
 | **Nivel de incertidumbre​​**        | Medio – 50%​ | 
 
 ## Estilos de Arquitectura  asociados ​al experimento.
@@ -158,7 +157,7 @@ Cuando seleccione la opción de consultar incidente desde la plataforma web y m�
 | **Estilos de Arquitectura  asociados ​al experimento​**     | **Análisis​ (Atributos de calidad que favorece y desfavorece)​** |                                                  
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Microservicios​​**   | Favorece:​​ **Disponibilidad**: El fallo presente en un servicio no necesariamente afecta a todo el sistema. Esto puede aumentar la resistencia a fallos y la disponibilidad del sistema en su conjunto.​​ **Seguridad**: Dado la independencia manejada por los microservicios es posible definir diferentes políticas de seguridad y control de acceso. Desfavorece​​ **Latencia**: La comunicación entre microservicios a través de la red puede introducir latencia adicional comparada con una aplicación monolítica.​​ **Facilidad de pruebas**: La complejidad al probar la interacción entre microservicios puede resultar más compleja. |
-| **Arquitectura basada en eventos.**   | Favorece:​​ **Latencia**: Los componentes van a responder de manera asíncrona, lo que permite una respuesta rápida, debido a que no esperan a que otros eventos finalicen para ejecutarse. **Desacoplamiento**: Permite una mayor flexibilidad y escalabilidad debido a que se están comunicando por eventos. Desfavorece​​ **Consistencia**: Debido a que se presenta el riesgo que los datos no estén sincronizados de inmediato.
+| **Arquitectura basada en eventos.**   | Favorece:​​ **Latencia**: Los componentes van a responder de manera asíncrona, lo que permite una respuesta rápida, debido a que no esperan a que otros eventos finalicen para ejecutarse. **Desacoplamiento**: Permite una mayor flexibilidad y escalabilidad debido a que se están comunicando por eventos. Desfavorece​​ **Consistencia**: Debido a que se presenta el riesgo que los datos no estén sincronizados de inmediato. |
 | **API Gateway**   | Favorece:​​ **Escalabilidad**: Facilita la distribución de solicitudes entre múltiples instancias mediante la gestión centralizada.
  Desfavorece​​ **Latencia**: Puede introducir latencia adicional debido al procesamiento centralizado de solicitudes.​​|
 
