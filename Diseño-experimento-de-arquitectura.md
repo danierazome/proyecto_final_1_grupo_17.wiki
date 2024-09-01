@@ -30,7 +30,7 @@
 
 |  Microservicio​ | Propósito y comportamiento esperado​  | Tecnología Asociada​  |
 |------------|------------|------------|
-| User| Fila 1, Col 2 | Flask-Python |
-| PQR | Fila 2, Col 2 | Flask-Python |
-| Monitor| Fila 3, Col 2 | Flask-Python |
-| Broker | Fila 4, Col 2 | Flask-Python-Celery |                                                    |
+| User| Debe obtener la información de las PQRs registradas. Debe fallar de manera aleatoria a la par que se monitorea su estado de salud. | Flask-Python|
+| PQR | !Debe retornar la información de las PQRs asociadas al usuario. Debe fallar de manera aleatoria a la par que se monitorea su estado de salud. | Flask-Python |
+| Monitor| Solicita el estado de salud de cada uno de los microservicios involucrados. Debe detectar las fallas de los microservicios en un 99.99%​ | Flask-Python |
+| Broker | Intermediario entre mensajes del monitor y los microservicios.​ | Flask-Python-Celery |                                                    |
