@@ -34,3 +34,10 @@
 | PQR | !Debe retornar la información de las PQRs asociadas al usuario. Debe fallar de manera aleatoria a la par que se monitorea su estado de salud. | Flask-Python |
 | Monitor| Solicita el estado de salud de cada uno de los microservicios involucrados. Debe detectar las fallas de los microservicios en un 99.99%​ | Flask-Python |
 | Broker | Intermediario entre mensajes del monitor y los microservicios.​ | Flask-Python-Celery |                                                    |
+
+## Listado de conectores  involucrados en el experimento​
+
+|   | Comportamiento deseado en el experimento​  | Tecnología Asociada  |
+|------------|------------|------------|
+| Broker| Comunica el estado de cada uno de los microservicios involucrados al monitor. Debe reportar los mensajes al servicio monitor el 99.99% de las veces.| Redis - Celery​|
+| API Gateway | Debe separar comandos y consultas para redirigirlas correctamente al conector de mensajería.​​| Flask-Python |
