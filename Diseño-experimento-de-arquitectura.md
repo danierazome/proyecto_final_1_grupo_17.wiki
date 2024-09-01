@@ -7,3 +7,15 @@
 | **Recursos requeridos**         | - Python<br> - Flask<br> - SQLAlchemy<br> - Apache Kafka<br> - Celery<br> - Sistema operativo Windows o Linux |
 | **Elementos de arquitectura involucrados** | - Componente **user**<br> - Componente **PQR**<br> - **API Gateway**<br> - Bases de datos de **user**, **PQR**<br> - Componente **monitor** |
 | **Esfuerzo estimado**           | **30 horas estimadas** (10 horas/hombre)                                                            |
+
+
+| **Hipótesis de diseño**                                                               |
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Punto de sensibilidad**   | Implementar un monitor que se comunique a través de una plataforma de mensajería para revisar el estado de los microservicios para obtener la información de PQRs.​|
+| **Historia de arquitectura asociada​**   | Como usuario
+Cuando seleccione la opción de consultar incidente desde la plataforma web y móvil
+Dado que el sistema opera normalmente
+Quiero visualizar todos los incidentes que tengo registrados
+Para consultar su estado y características
+Esto debe suceder el 99.99% de las veces​|
+| **Nivel de incertidumbre​​**   |Medio – 60%​|
