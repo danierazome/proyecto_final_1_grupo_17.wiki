@@ -52,3 +52,15 @@
 | **Herramientas de análisis​** | Excel |
 | **Librerías**           | SQLAlchemy, Celery                                                           |
 | **Frameworks de desarrollo**           | Flask                                                       |
+
+## Distribución de actividades por integrante
+
+|  Integrante​ | Tareas a realizar​  | Esfuerzo estimado  |
+|------------|------------|------------|
+| Santiago | Alistamiento del repositorio | 1 hora|
+| Andrés | Creación de los microservicios gestión de proyectos, gestión de empresas y gestión de proyectos. ​ | 5 horas|
+| Daniel| Creación del microservicio monitor.​ |5 horas|
+| Daniel| Creación cola de mensajería​ | 5 horas|
+| Andrés | Lógica que permite generar fallas y detectarlas​ | 5 horas|
+| Santiago | Configuración del ambiente de despliegue​ | 5 horas|
+| Santiago | Revisión de las herramientas de análisis e implementación en el experimento​ | 4 horas|
