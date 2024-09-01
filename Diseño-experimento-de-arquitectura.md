@@ -41,3 +41,14 @@
 |------------|------------|------------|
 | Broker| Comunica el estado de cada uno de los microservicios involucrados al monitor. Debe reportar los mensajes al servicio monitor el 99.99% de las veces.| Redis - Celery​|
 | API Gateway | Debe separar comandos y consultas para redirigirlas correctamente al conector de mensajería.​​| Flask-Python |
+
+## Tecnología asociada con el ​experimento​
+
+| **Tecnología asociada con el ​experimento​ (Desarrollo, infraestructura, almacenamiento)​**     |  Justificación                                             |
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Lenguajes  de programación​**   | Python |
+| **Plataforma de despliegue​**        | Servidores locales​, Azure Cloud |
+| **Bases de datos​**         | SQLite​, Redis |
+| **Herramientas de análisis​** | Excel |
+| **Librerías**           | SQLAlchemy, Celery                                                           |
+| **Frameworks de desarrollo**           | Flask                                                       |
