@@ -48,7 +48,7 @@
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Lenguajes  de programación​**   | Python |
 | **Plataforma de despliegue​**        | Servidores locales​, Azure Cloud |
-| **Bases de datos​**         | SQLite​, Redis |
+| **Bases de datos​**         | PostgreSQL, Redis |
 | **Herramientas de análisis​** | Excel |
 | **Librerías**           | SQLAlchemy, Celery                                                           |
 | **Frameworks de desarrollo**           | Flask                                                       |
@@ -58,9 +58,80 @@
 |  Integrante​ | Tareas a realizar​  | Esfuerzo estimado  |
 |------------|------------|------------|
 | Santiago | Alistamiento del repositorio | 1 hora|
-| Andrés | Creación de los microservicios gestión de proyectos, gestión de empresas y gestión de proyectos. ​ | 5 horas|
+| Andrés | Creación de los microservicios de usuario y PQRs. ​ | 5 horas|
 | Daniel| Creación del microservicio monitor.​ |5 horas|
 | Daniel| Creación cola de mensajería​ | 5 horas|
 | Andrés | Lógica que permite generar fallas y detectarlas​ | 5 horas|
 | Santiago | Configuración del ambiente de despliegue​ | 5 horas|
 | Santiago | Revisión de las herramientas de análisis e implementación en el experimento​ | 4 horas|
+
+
+# Diseño experimento Latencia.
+
+| **Título del experimento**     |  Evaluación de la autenticación y autorización con Redis para reducir la latencia en la consulta de PQRs                                                       |
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Propósito del experimento**   | El objetivo del experimento es validar si el uso de Redis como base de datos en caché, utilizado para el flujo de autenticación y autorización permite realizar las consultas de PQRs desde la plataforma web y móvil en máximo 3 segundos.|
+| **Resultados esperados**        | Se espera que el proceso de autorización y autenticación con Redis junto con la consulta de PQRs por usuario no supere los 3 segundos en el 90% de los casos.​ |
+| **Recursos requeridos**         | - Python<br> - Flask<br> - SQLAlchemy<br> - Apache Kafka<br> - Celery<br> - Sistema operativo Windows o Linux |
+| **Elementos de arquitectura involucrados** | - Componente **user**<br> - Componente **PQR**<br> - **API Gateway**<br> - Bases de datos de **user**, **PQR**<br> - Redis |
+| **Esfuerzo estimado**           | **24 horas estimadas** (8 horas/hombre)                                                            |
+
+## Hipótesis de diseño.
+
+| **Hipótesis de diseño**     | **Disponibilidad en microservicios**                                                                 |
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Punto de sensibilidad**   | Componente de autenticación que utiliza Redis antes de consultar los incidentes. El tiempo de respuesta de Redis es crítico para cumplir con el objetivo. |
+| **Historia de arquitectura asociada​**        |Como usuario
+Cuando seleccione la opción de consultar incidente desde la plataforma web y móvil Dado que el sistema opera normalmente Quiero visualizar todos los incidentes que tengo registrados Para consultar su estado y características Esto debe suceder en menos de 3 segundos |
+| **Nivel de incertidumbre​​**        | Medio – 50%​ | 
+
+## Estilos de Arquitectura  asociados ​al experimento.
+| **Estilos de Arquitectura  asociados ​al experimento​**     | **Análisis​ (Atributos de calidad que favorece y desfavorece)​** |                                                  
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Microservicios​​**   | Favorece:​​ **Disponibilidad**: El fallo presente en un servicio no necesariamente afecta a todo el sistema. Esto puede aumentar la resistencia a fallos y la disponibilidad del sistema en su conjunto.​​ **Seguridad**: Dado la independencia manejada por los microservicios es posible definir diferentes políticas de seguridad y control de acceso. Desfavorece​​ **Latencia**: La comunicación entre microservicios a través de la red puede introducir latencia adicional comparada con una aplicación monolítica.​​ **Facilidad de pruebas**: La complejidad al probar la interacción entre microservicios puede resultar más compleja. |
+| **Arquitectura basada en eventos.**   | Favorece:​​ **Latencia**: Los componentes van a responder de manera asíncrona, lo que permite una respuesta rápida, debido a que no esperan a que otros eventos finalicen para ejecutarse. **Desacoplamiento**: Permite una mayor flexibilidad y escalabilidad debido a que se están comunicando por eventos. Desfavorece​​ **Consistencia**: Debido a que se presenta el riesgo que los datos no estén sincronizados de inmediato.
+
+
+## Tácticas de Arquitectura  asociados ​al experimento.
+| **Tácticas de Arquitectura  asociados ​al experimento​**     | **Descripción​** |                                                  
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Almacenamiento en caché**   | Procesos como la autenticación y autorización son llevados a cabo en todas las solicitudes y se requiere de acceso a un sistema de almacenamiento, se integra una base de datos en memoria para el flujo, comunicándose con los demás microservicios por medio de eventos. |
+| **Múltiples instancias de computación**   | Cada instancia de una aplicación corre como un proceso en el sistema operativo, utilizando un núcleo (core) para el procesamiento.  |
+
+## Listado de componentes (Microservicios) involucrados en el experimento​
+
+|  Microservicio​ | Propósito y comportamiento esperado​  | Tecnología Asociada​  |
+|------------|------------|------------|
+| User| Debe obtener la información de las PQRs registradas.  | Flask-Python|
+| PQR | Debe retornar la información de las PQRs asociadas al usuario. Debe devolverlas en máximo 3 segundos. | Flask-Python |
+| Autenticación| Debe escuchar los eventos de User, para devolver la autenticación como requisito para consultar las PQR. | Flask-Python-Redis-Celery |
+| Api Gateway | Es único punto de entrada de la aplicación back y enruta las peticiones a los componentes solicitados.| Flask-Python |                                                    
+
+## Listado de conectores  involucrados en el experimento​
+
+|   | Comportamiento deseado en el experimento​  | Tecnología Asociada  |
+|------------|------------|------------|
+| Publish-Suscribe| Los componentes deben publicar eventos a tópicos y suscribirse a tópicos para recibir eventos. Conector de tipo asíncrono.| KAFKA, FLASK, PYTHON, REDIS, CELERY.​|
+| Request-Reply | El conector debe procesar la solicitud de manera efectiva, ejecutando las operaciones necesarias. Tras el procesamiento, el conector debe enviar una respuesta precisa y adecuada al solicitante.| REST, HTTP, FLASK Y PYTHON |
+
+## Tecnología asociada con el ​experimento​
+
+| **Tecnología asociada con el ​experimento​ (Desarrollo, infraestructura, almacenamiento)​**     |  Justificación                                             |
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Lenguajes  de programación​**   | Python |
+| **Plataforma de despliegue​**        | Servidores locales​, Azure Cloud |
+| **Bases de datos​**         | PostgreSQL, Redis |
+| **Herramientas de análisis​** | Excel |
+| **Librerías**           | flask-kafka, SQLAlchemy, python redis, requests, flask request, flask-RESTful, Celery​   |
+| **Frameworks de desarrollo**           | Flask  |
+
+## Distribución de actividades por integrante
+
+|  Integrante​ | Tareas a realizar​  | Esfuerzo estimado  |
+|------------|------------|------------|
+| Santiago | Alistamiento del repositorio | 1 hora|
+| Andrés | Creación de los microservicios de usuario y PQRs.​ | 5 horas|
+| Daniel| Creación del microservicio de autenticación.​ |3 horas|
+| Daniel| Creación cola de mensajería​ | 2 horas|
+| Santiago | Configuración del ambiente de despliegue​ | 4 horas|
+| Todos | Revisión de las herramientas de análisis e implementación en el experimento​ | 3 horas|
