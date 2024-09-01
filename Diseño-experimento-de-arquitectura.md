@@ -20,3 +20,8 @@
 | **Estilos de Arquitectura  asociados ​al experimento​**     | **Análisis​ (Atributos de calidad que favorece y desfavorece)​** |                                                  
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Microservicios​​**   | Favorece:​​ **Disponibilidad**: El fallo presente en un servicio no necesariamente afecta a todo el sistema. Esto puede aumentar la resistencia a fallos y la disponibilidad del sistema en su conjunto.​​ **Seguridad**: Dado la independencia manejada por los microservicios es posible definir diferentes políticas de seguridad y control de acceso. Desfavorece​​ **Latencia**: La comunicación entre microservicios a través de la red puede introducir latencia adicional comparada con una aplicación monolítica.​​ **Facilidad de pruebas**: La complejidad al probar la interacción entre microservicios puede resultar más compleja. |
+
+# Tácticas de Arquitectura  asociados ​al experimento.
+| **Tácticas de Arquitectura  asociados ​al experimento​**     | **Descripción​** |                                                  
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Health Check**   | Se utiliza un componente Monitor que evalua el estado de los microservicios. Esto permite que los microservicios no tengan que preocuparse por controlar su propio estado, ya que el Monitor se encarga de hacerlo por ellos. |
