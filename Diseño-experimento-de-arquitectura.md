@@ -1,4 +1,4 @@
-# Diseño experimento Disponibilidad.
+# **1. Diseño experimento Disponibilidad.**
 
 | **Título del experimento**     |  Disponibilidad de consultas de PQRs                                                        |
 |---------------------------------|------------------------------------------------------------------------------------------------------|
@@ -66,7 +66,7 @@
 | Santiago | Revisión de las herramientas de análisis e implementación en el experimento​ | 4 horas|
 
 
-# Diseño experimento Latencia.
+# **2. Diseño experimento Latencia.**
 
 | **Título del experimento**     |  Evaluación de la autenticación y autorización con Redis para reducir la latencia en la consulta de PQRs                                                       |
 |---------------------------------|------------------------------------------------------------------------------------------------------|
