@@ -13,3 +13,16 @@
 | **Punto de sensibilidad**   | Implementar un monitor que se comunique a través de una plataforma de mensajería para revisar el estado de los microservicios para obtener la información de PQRs. |
 | **Historia de arquitectura asociada​**        | Como usuario, cuando seleccione la opción de consultar incidente desde la plataforma web y móvil, dado que el sistema opera normalmente, quiero visualizar todos los incidentes que tengo registrados, para consultar su estado y características, esto debe suceder el 99.99% de las veces​ |
 | **Nivel de incertidumbre​​**        | Medio – 60%​ | 
+
+
+| **Estilos de Arquitectura  asociados ​al experimento​**     | **Análisis​
+(Atributos de calidad que favorece y desfavorece)​**                                                         |
+|---------------------------------|------------------------------------------------------------------------------------------------------|
+| **Microservicios​​**   | Favorece:​​
+Disponibilidad: El fallo presente en un servicio no necesariamente afecta a todo el sistema. Esto puede aumentar la resistencia a fallos y la disponibilidad del sistema en su conjunto.​​
+Seguridad:  1) Dado la independencia manejada por los microservicios es posible definir diferentes políticas de seguridad y control de acceso. ​
+​​
+Desfavorece​​
+Latencia: La comunicación entre microservicios a través de la red puede introducir latencia adicional comparada con una aplicación monolítica.​​
+Facilidad de pruebas: La complejidad al probar la interacción entre microservicios puede resultar más compleja. ​​
+ |
