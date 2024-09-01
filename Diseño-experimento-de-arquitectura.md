@@ -9,8 +9,7 @@
 | **Esfuerzo estimado**           | **30 horas estimadas** (10 horas/hombre)                                                            |
 
 
-| **Hipótesis de diseño**                                                               |
-|---------------------------------------------------------------------------------------------------------------------------------------|
+
 | **Punto de sensibilidad**   | Implementar un monitor que se comunique a través de una plataforma de mensajería para revisar el estado de los microservicios para obtener la información de PQRs.​|
 | **Historia de arquitectura asociada​**   | Como usuario
 Cuando seleccione la opción de consultar incidente desde la plataforma web y móvil
