@@ -15,14 +15,9 @@
 | **Nivel de incertidumbre​​**        | Medio – 60%​ | 
 
 
-| **Estilos de Arquitectura  asociados ​al experimento​**     | **Análisis​
-(Atributos de calidad que favorece y desfavorece)​**                                                         |
+| **Estilos de Arquitectura  asociados ​al experimento​**     | **Análisis​ (Atributos de calidad que favorece y desfavorece)​** |                                                  
 |---------------------------------|------------------------------------------------------------------------------------------------------|
-| **Microservicios​​**   | Favorece:​​
-Disponibilidad: El fallo presente en un servicio no necesariamente afecta a todo el sistema. Esto puede aumentar la resistencia a fallos y la disponibilidad del sistema en su conjunto.​​
-Seguridad:  1) Dado la independencia manejada por los microservicios es posible definir diferentes políticas de seguridad y control de acceso. ​
-​​
-Desfavorece​​
+| **Microservicios​​**   | Favorece:​​ Disponibilidad: El fallo presente en un servicio no necesariamente afecta a todo el sistema. Esto puede aumentar la resistencia a fallos y la disponibilidad del sistema en su conjunto.​​
+Seguridad:  1) Dado la independencia manejada por los microservicios es posible definir diferentes políticas de seguridad y control de acceso. Desfavorece​​
 Latencia: La comunicación entre microservicios a través de la red puede introducir latencia adicional comparada con una aplicación monolítica.​​
-Facilidad de pruebas: La complejidad al probar la interacción entre microservicios puede resultar más compleja. ​​
- |
+Facilidad de pruebas: La complejidad al probar la interacción entre microservicios puede resultar más compleja. |
