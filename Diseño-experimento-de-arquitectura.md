@@ -11,10 +11,5 @@
 | **Hipótesis de diseño**     | **Disponibilidad en microservicios**                                                                 |
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Punto de sensibilidad**   | Implementar un monitor que se comunique a través de una plataforma de mensajería para revisar el estado de los microservicios para obtener la información de PQRs. |
-| **Historia de arquitectura asociada​**        | Como usuario
-Cuando seleccione la opción de consultar incidente desde la plataforma web y móvil
-Dado que el sistema opera normalmente
-Quiero visualizar todos los incidentes que tengo registrados
-Para consultar su estado y características
-Esto debe suceder el 99.99% de las veces​ |
+| **Historia de arquitectura asociada​**        | Como usuario, cuando seleccione la opción de consultar incidente desde la plataforma web y móvil, dado que el sistema opera normalmente, quiero visualizar todos los incidentes que tengo registrados, para consultar su estado y características, esto debe suceder el 99.99% de las veces​ |
 | **Nivel de incertidumbre​​**        | Medio – 60%​ | 
