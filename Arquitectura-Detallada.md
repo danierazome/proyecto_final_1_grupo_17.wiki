@@ -333,7 +333,7 @@
 -----
 
 ## Patrones de Diseño
-### Arquitectura orientada a eventos
+### Health Check
 
 | Version       | 1.0.0                                 |
 | ---           | ---                                   |
