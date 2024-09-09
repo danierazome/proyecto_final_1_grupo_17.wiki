@@ -6,7 +6,8 @@
 ![proyecto_1-CONTEXT-MODEL](https://github.com/user-attachments/assets/9a3521f6-5779-4660-99b5-356fac435e32)
 
 # Modelo de componentes
-![proyecto_1-COMPON-MODEL(2)](https://github.com/user-attachments/assets/ebf260e6-860d-47ff-bc2e-ab63f6c7cad7)
+![proyecto_1-COMPON-MODEL(3)](https://github.com/user-attachments/assets/3bd2b925-4174-4e82-bb1e-d731216e5ea7)
+
 
 
 
