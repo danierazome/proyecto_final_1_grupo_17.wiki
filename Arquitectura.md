@@ -16,6 +16,9 @@
 # Modelo de dependencia tecnológica
 ![proyecto_1-TECHNOLOGICAL-DEPENDENCY-MODEL](https://github.com/user-attachments/assets/52c7abb4-b2ba-4308-b1d6-afcafc96b3cb)
 
+# Modelo de nodos de conexión
+![proyecto_1-CONNECTION_NODE_MODEL(https://github.com/user-attachments/assets/95a81626-cb67-4498-bf6a-015c698a4ccd)
+
 # Diagramas de sequencia
 
 ## Registro de clientes
