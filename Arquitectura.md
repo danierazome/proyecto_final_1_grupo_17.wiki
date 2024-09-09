@@ -12,7 +12,8 @@
 
 
 # Modelo de despliegue
-![proyecto_1-DEPLOYMENT-MODEL](https://github.com/user-attachments/assets/6e86bcfc-4b56-4188-9f42-7c96616f15a4)
+![proyecto_1-DEPLOYMENT-MODEL](https://github.com/user-attachments/assets/ab97e81e-8855-4a78-aff2-80b76ee6725b)
+
 
 # Modelo de dependencia tecnológica
 ![proyecto_1-TECHNOLOGICAL-DEPENDENCY-MODEL](https://github.com/user-attachments/assets/887d48ab-65c9-43da-a002-ea06584c0087)
