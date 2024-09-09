@@ -5,4 +5,4 @@
 [Estrategia_pruebas_g17_abcall_v2.pdf](https://github.com/user-attachments/files/16742221/Estrategia_pruebas_g17_abcall_v2.pdf)
 
 # V.3.0
-[Estrategia_pruebas_g17_abcall_v3.pdf](https://github.com/user-attachments/files/16924473/Estrategia_pruebas_g17_abcall_v3.pdf)
+[Estrategia_pruebas_g17_abcall_v3.pdf](https://github.com/user-attachments/files/16924892/Estrategia_pruebas_g17_abcall_v3.pdf)
