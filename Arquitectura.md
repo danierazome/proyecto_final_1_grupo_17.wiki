@@ -14,7 +14,8 @@
 ![proyecto_1-DEPLOYMENT-MODEL](https://github.com/user-attachments/assets/6e86bcfc-4b56-4188-9f42-7c96616f15a4)
 
 # Modelo de dependencia tecnológica
-![proyecto_1-TECHNOLOGICAL-DEPENDENCY-MODEL](https://github.com/user-attachments/assets/52c7abb4-b2ba-4308-b1d6-afcafc96b3cb)
+![proyecto_1-TECHNOLOGICAL-DEPENDENCY-MODEL](https://github.com/user-attachments/assets/887d48ab-65c9-43da-a002-ea06584c0087)
+
 
 # Modelo de nodos de conexión
 ![proyecto_1-CONNECTION_NODE_MODEL](https://github.com/user-attachments/assets/95a81626-cb67-4498-bf6a-015c698a4ccd)
