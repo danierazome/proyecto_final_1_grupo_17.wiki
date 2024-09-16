@@ -1,7 +1,9 @@
 # Wireframes
-[wireframes_mobile.pdf](https://github.com/user-attachments/files/17007783/wireframes_mobile.pdf)
+[Mobile.pdf](https://github.com/user-attachments/files/17007904/Mobile.pdf)
+
 
 
 
 ## Components
-[component_mobile.pdf](https://github.com/user-attachments/files/17007784/component_mobile.pdf)
+[components.pdf](https://github.com/user-attachments/files/17007905/components.pdf)
+
