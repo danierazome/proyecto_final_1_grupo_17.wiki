@@ -4,8 +4,8 @@
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Propósito del experimento**   | El objetivo del experimento es implementar una solución que permita garantizar la disponibilidad del sistema **ABCalls** cuando el usuario intente acceder al sistema para consultar sus incidentes desde la plataforma web y móvil, mediante la implementación de un **componente monitor** que se comunique con los distintos microservicios para comprobar su estado. |
 | **Resultados esperados**        | Se espera que el servicio del monitor detecte los fallos que se presenten en los microservicios y los comunique en un **99.99%** de las veces. |
-| **Recursos requeridos**         | - Python<br> - Flask<br> - SQLAlchemy<br> - Apache Kafka<br> - Celery<br> - Sistema operativo Windows o Linux |
-| **Elementos de arquitectura involucrados** | - Componente **user**<br> - Componente **PQR**<br> - **API Gateway**<br> - Bases de datos de **user**, **PQR**<br> - Componente **monitor** |
+| **Recursos requeridos**         | - Python<br> - Flask<br> - Sistema operativo Linux |
+| **Elementos de arquitectura involucrados** | - Componente **user**<br> -  Componente **monitor** |
 | **Esfuerzo estimado**           | **30 horas estimadas** (10 horas/hombre)                                                            |
 
 ## Hipótesis de diseño.
@@ -31,15 +31,12 @@
 |  Microservicio​ | Propósito y comportamiento esperado​  | Tecnología Asociada​  |
 |------------|------------|------------|
 | User| Debe obtener la información de las PQRs registradas. Debe fallar de manera aleatoria a la par que se monitorea su estado de salud. | Flask-Python|
-| PQR | !Debe retornar la información de las PQRs asociadas al usuario. Debe fallar de manera aleatoria a la par que se monitorea su estado de salud. | Flask-Python |
-| Monitor| Solicita el estado de salud de cada uno de los microservicios involucrados. Debe detectar las fallas de los microservicios en un 99.99%​ | Flask-Python |
-| Broker | Intermediario entre mensajes del monitor y los microservicios.​ | Flask-Python-Celery |                                                    |
+| Monitor| Solicita el estado de salud de cada uno de los microservicios involucrados. Debe detectar las fallas de los microservicios en un 99.99%​ | Flask-Python |                                               |
 
 ## Listado de conectores  involucrados en el experimento​
 
 |   | Comportamiento deseado en el experimento​  | Tecnología Asociada  |
 |------------|------------|------------|
-| Broker| Comunica el estado de cada uno de los microservicios involucrados al monitor. Debe reportar los mensajes al servicio monitor el 99.99% de las veces.| Redis - Celery​|
 | API Gateway | Debe separar comandos y consultas para redirigirlas correctamente al conector de mensajería.​​| Flask-Python |
 
 ## Tecnología asociada con el ​experimento​
@@ -141,8 +138,8 @@
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Propósito del experimento**   | Evaluar cómo el escalado horizontal y el balanceo de carga afectan la capacidad del sistema ABCall para registrar PQRs con éxito, incluso bajo un alto volumen de peticiones.|
 | **Resultados esperados**        | El sistema debe ser capaz de manejar hasta 1000 solicitudes por segundo sin pérdida de datos ni degradación del rendimiento.​ |
-| **Recursos requeridos**         | - Python<br> - Flask<br> - SQLAlchemy<br> - Apache Kafka<br> - Celery<br> - Sistema operativo Windows o Linux |
-| **Elementos de arquitectura involucrados** | - Componente **user**<br> - Componente **PQR**<br> - **API Gateway**<br> - Bases de datos de **user**, **PQR**<br> - Redis <br> - Infraestructura de servidores para escalar de manera horizontal <br> - Balanceador de carga en Azure <br> - Herramienta de monitoreo. |
+| **Recursos requeridos**         | - Python<br> - Flask<br> - Sistema operativo Linux |
+| **Elementos de arquitectura involucrados** | - Componente **user**<br> - Componente **PQR**<br> - **API Gateway**<br>  Infraestructura de servidores para escalar de manera horizontal <br> - Balanceador de carga en Azure <br> - Herramienta de monitoreo. |
 | **Esfuerzo estimado**           | **30 horas estimadas** (10 horas/hombre)                                                            |
 
 ## Hipótesis de diseño.
@@ -163,8 +160,6 @@
 ## Tácticas de Arquitectura  asociados ​al experimento.
 | **Tácticas de Arquitectura  asociados ​al experimento​**     | **Descripción​** |                                                  
 |---------------------------------|------------------------------------------------------------------------------------------------------|
-| **Almacenamiento en caché**   | Procesos como la autenticación y autorización son llevados a cabo en todas las solicitudes y se requiere de acceso a un sistema de almacenamiento, se integra una base de datos en memoria para el flujo, comunicándose con los demás microservicios por medio de eventos. |
-| **Múltiples instancias de computación**   | Cada instancia de una aplicación corre como un proceso en el sistema operativo, utilizando un núcleo (core) para el procesamiento.  |
 | **Balanceo de carga**   | Configurar un balanceador de carga en azure para que las solicitudes a los microservicios sean desviadas a instancias saluda bles. |
 | **Escalado Horizontal**   | Se debe configurar escalado horizontal para que cada microservicio aumente los recursos de manera independiente y maneje un mayor número de peticiones sin sacrificar el rendimiento. |
 
@@ -174,14 +169,12 @@
 |------------|------------|------------|
 | User| Debe obtener la información de las PQRs registradas.  | Flask-Python|
 | PQR | Debe retornar la información de las PQRs asociadas al usuario. Debe devolverlas en máximo 3 segundos. | Flask-Python |
-| Autenticación| Debe escuchar los eventos de User, para devolver la autenticación como requisito para consultar las PQR. | Flask-Python-Redis-Celery |
 | Api Gateway | Es único punto de entrada de la aplicación back y enruta las peticiones a los componentes solicitados.| Flask-Python |                                                    
 
 ## Listado de conectores  involucrados en el experimento​
 
 |   | Comportamiento deseado en el experimento​  | Tecnología Asociada  |
 |------------|------------|------------|
-| Publish-Suscribe| Los componentes deben publicar eventos a tópicos y suscribirse a tópicos para recibir eventos. Conector de tipo asíncrono.| KAFKA, FLASK, PYTHON, REDIS, CELERY.​|
 | Request-Reply | El conector debe procesar la solicitud de manera efectiva, ejecutando las operaciones necesarias. Tras el procesamiento, el conector debe enviar una respuesta precisa y adecuada al solicitante.| REST, HTTP, FLASK Y PYTHON |
 
 ## Tecnología asociada con el ​experimento​
