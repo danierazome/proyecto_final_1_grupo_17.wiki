@@ -69,8 +69,8 @@
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Propósito del experimento**   | El objetivo del experimento es validar si el uso de Redis como base de datos en caché, utilizado para el flujo de autenticación y autorización permite realizar las consultas de PQRs desde la plataforma web y móvil en máximo 3 segundos.|
 | **Resultados esperados**        | Se espera que el proceso de autorización y autenticación con Redis junto con la consulta de PQRs por usuario no supere los 3 segundos en el 90% de los casos.​ |
-| **Recursos requeridos**         | - Python<br> - Flask<br> - SQLAlchemy<br> - Apache Kafka<br> - Celery<br> - Sistema operativo Windows o Linux |
-| **Elementos de arquitectura involucrados** | - Componente **user**<br> - Componente **PQR**<br> - **API Gateway**<br> - Bases de datos de **user**, **PQR**<br> - Redis |
+| **Recursos requeridos**         | - Python<br> - Flask<br> - Redis<br> - Sistema operativo Windows o Linux |
+| **Elementos de arquitectura involucrados** | - Componente **Auth**<br> - Componente **PQR**<br> - Redis |
 | **Esfuerzo estimado**           | **24 horas estimadas** (8 horas/hombre)                                                            |
 
 ## Hipótesis de diseño.
@@ -92,7 +92,6 @@
 | **Tácticas de Arquitectura  asociados ​al experimento​**     | **Descripción​** |                                                  
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Almacenamiento en caché**   | Procesos como la autenticación y autorización son llevados a cabo en todas las solicitudes y se requiere de acceso a un sistema de almacenamiento, se integra una base de datos en memoria para el flujo, comunicándose con los demás microservicios por medio de eventos. |
-| **Múltiples instancias de computación**   | Cada instancia de una aplicación corre como un proceso en el sistema operativo, utilizando un núcleo (core) para el procesamiento.  |
 
 ## Listado de componentes (Microservicios) involucrados en el experimento​
 
@@ -100,8 +99,7 @@
 |------------|------------|------------|
 | User| Debe obtener la información de las PQRs registradas.  | Flask-Python|
 | PQR | Debe retornar la información de las PQRs asociadas al usuario. Debe devolverlas en máximo 3 segundos. | Flask-Python |
-| Autenticación| Debe escuchar los eventos de User, para devolver la autenticación como requisito para consultar las PQR. | Flask-Python-Redis-Celery |
-| Api Gateway | Es único punto de entrada de la aplicación back y enruta las peticiones a los componentes solicitados.| Flask-Python |                                                    
+| Autenticación| Debe escuchar los eventos de User, para devolver la autenticación como requisito para consultar las PQR. | Flask-Python-Redis-Celery |                                              
 
 ## Listado de conectores  involucrados en el experimento​
 
@@ -116,9 +114,9 @@
 |---------------------------------|------------------------------------------------------------------------------------------------------|
 | **Lenguajes  de programación​**   | Python |
 | **Plataforma de despliegue​**        | Servidores locales​, Azure Cloud |
-| **Bases de datos​**         | PostgreSQL, Redis |
+| **Bases de datos​**         | Redis |
 | **Herramientas de análisis​** | Excel |
-| **Librerías**           | flask-kafka, SQLAlchemy, python redis, requests, flask request, flask-RESTful, Celery​   |
+| **Librerías**           |python redis, requests, flask request, flask-RESTful |
 | **Frameworks de desarrollo**           | Flask  |
 
 ## Distribución de actividades por integrante
